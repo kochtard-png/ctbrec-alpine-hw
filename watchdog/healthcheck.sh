@@ -3,7 +3,7 @@
 set +x
 sh -x /app/healthcheck-upstream.sh || exit $?
 
-[ "${CPU_WATCHDOG_ENABLED:-false}" = true ] || exit 0
+[ "${CPU_WATCHDOG_ENABLED:-true}" = true ] || exit 0
 export LC_ALL=C
 umask 077
 state=/tmp/ctbrec-cpu-watchdog.state
