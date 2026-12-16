@@ -1,13 +1,13 @@
 # ctbrec-alpine-hw
 CTBRec Alpine with hardware encoding support and automated upstream builds
 
-## Optional CPU watchdog
+## CPU watchdog
 
-The image keeps the upstream HTTP health check. To additionally detect sustained excessive CPU usage, set these environment variables on each container:
+The image keeps the upstream HTTP health check and enables sustained CPU monitoring by default. These environment variables can override the defaults:
 
 | Variable | Default | Meaning |
 | --- | --- | --- |
-| `CPU_WATCHDOG_ENABLED` | `false` | Set to `true` to enable CPU monitoring |
+| `CPU_WATCHDOG_ENABLED` | `true` | Set to `false` to disable CPU monitoring |
 | `CPU_WATCHDOG_THRESHOLD` | `66` | Percentage of total host logical CPU capacity (not Docker's per-core CPU percentage) |
 | `CPU_WATCHDOG_DURATION` | `300` | Consecutive seconds at or above the threshold |
 
