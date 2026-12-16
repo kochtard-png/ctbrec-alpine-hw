@@ -1,0 +1,28 @@
+name: Test CPU watchdog
+
+on:
+  pull_request:
+    paths:
+      - Dockerfile
+      - 'watchdog/**'
+      - scripts/select-upstream.py
+      - .github/workflows/watchdog-test.yml
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check newest numbered upstream tag
+        id: upstream
+        run: python3 scripts/select-upstream.py
+      - name: Build test image (no push)
+        env:
+          CTBREC_VERSION: ${{ steps.upstream.outputs.version }}
+        run: docker build --pull --build-arg CTBREC_VERSION="$CTBREC_VERSION" -t ctbrec-watchdog-test .
+      - name: Test sampler using image runtime
+        run: |
+          docker run --rm --entrypoint /bin/sh -v "$PWD/watchdog:/watchdog:ro" ctbrec-watchdog-test -c 'sh -n /app/healthcheck.sh && test -f /app/healthcheck-upstream.sh && sh /watchdog/tests/test-watchdog.sh'
